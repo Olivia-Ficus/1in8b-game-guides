@@ -1,0 +1,391 @@
+---
+import { type GameEntry } from '~/lib/games';
+interface Props { game: GameEntry; }
+const { game } = Astro.props;
+const playUrl = game.data.officialUrl ?? 'https://librecorsa.org/play';
+const heroImage = 'https://librecorsa.org/press/screenshots/rise-onboard.jpg';
+---
+<div class="librecorsa-page -mx-4 -my-8">
+  <section class="lc-hero">
+    <div class="lc-shell lc-hero-grid">
+      <div>
+        <nav class="lc-crumbs" aria-label="Breadcrumb"><a href="/games/">Games</a><span>/</span><span>LibreCorsa</span></nav>
+        <p class="lc-kicker">SIM RACING / BROWSER GAME</p>
+        <h1>LibreCorsa: <span>Player Guide</span></h1>
+        <p class="lc-deck">From your first lap to your next race.</p>
+        <p class="lc-lead">LibreCorsa is a free, open-source racing simulator that runs directly in your browser. Drive Formula-style race cars, GT3 cars, prototypes and classic racing machines without installing a large racing game.</p>
+        <p class="lc-lead">Unlike arcade racing games, LibreCorsa simulates tyre grip, changing weather, vehicle balance and hybrid energy management. You can race against AI opponents, compete for faster lap times, join online races or work your way through Career Mode.</p>
+        <p class="lc-lead">This guide covers everything you need to get started, from choosing your controls to setting up a racing wheel and solving common driving problems.</p>
+        <ul class="lc-facts"><li>Sim Racing · Motorsport</li><li>Desktop · Mobile · Browser</li><li>Free to Play</li><li>Developed by Alp Yalay</li></ul>
+        <div class="lc-actions"><a class="lc-primary" href={playUrl} target="_blank" rel="noopener noreferrer">Play LibreCorsa <span aria-hidden="true">↗</span></a></div>
+        <p class="lc-fine">Official game · Opens in a new tab.</p>
+      </div>
+      <figure class="lc-cover"><img src={heroImage} width="2560" height="1440" alt="LibreCorsa cockpit gameplay showing the racing circuit, steering wheel and driving HUD." fetchpriority="high" /><figcaption>LibreCorsa — Onboard racing at RISE Motordrome</figcaption></figure>
+    </div>
+  </section>
+  <div class="lc-shell"><nav class="lc-nav" aria-label="On this page"><span>ON THIS PAGE</span><a href="#how-to-play">Start</a><a href="#controls">Controls</a><a href="#modes">Modes</a><a href="#driving">Driving</a><a href="#career">Career</a><a href="#multiplayer">Multiplayer</a><a href="#troubleshooting">Fixes</a><a href="#faq">FAQ</a></nav></div>
+  <section class="lc-shell lc-section" id="how-to-play">
+    <header class="lc-heading"><h2>How to Play LibreCorsa</h2></header>
+    <p>You don't need previous sim racing experience or an expensive steering wheel to get started. Begin with a practice session and learn how the car responds before entering a competitive race.</p>
+    <h3>01. Choose your driving device</h3>
+    <p>Open LibreCorsa and select your preferred input device during the initial setup.</p>
+    <p>You can drive with a keyboard, gamepad, mouse, touchscreen or racing wheel. If you want to change devices later, open Settings → Controls → Device.</p>
+    <h3>02. Choose a car and circuit</h3>
+    <p>Start with a car that is easy to control rather than immediately choosing the fastest Formula-style machine.</p>
+    <p>A road car or slower racing car gives you more time to understand braking distances, cornering and throttle control.</p>
+    <h3>03. Enable driving assists</h3>
+    <p>For your first session, try these settings:</p>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="How to Play LibreCorsa table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Recommended starting point</th></tr></thead><tbody><tr><td>Driving assists</td><td>Beginner</td></tr>
+<tr><td>Realism</td><td>Casual</td></tr>
+<tr><td>Gearbox</td><td>Automatic</td></tr>
+<tr><td>Racing line</td><td>Enabled</td></tr>
+<tr><td>Weather</td><td>Clear</td></tr>
+<tr><td>Session</td><td>Practice</td></tr></tbody></table></div>
+    <p>The Beginner preset provides steering assistance, traction control, ABS and a visible racing line. Casual realism reduces the effects of tyre temperature and wet conditions while disabling tyre wear.</p>
+    <p>These settings are suggested starting points, not mandatory settings or competitive racing requirements.</p>
+    <h3>04. Complete your first clean laps</h3>
+    <p>Brake before entering a corner, release the brake gradually as you turn, and apply the throttle as the car straightens on the exit.</p>
+    <p>Avoid trying to reach maximum speed immediately. Learn where to brake and how much speed you can carry through each corner.</p>
+    <h3>05. Move on to competitive racing</h3>
+    <p>Once you can complete consistent laps without frequently leaving the circuit, try an AI race or a timed challenge.</p>
+    <p>You can gradually reduce driving assistance as you become more comfortable with the car.</p>
+  </section>
+  <section class="lc-shell lc-section" id="controls">
+    <header class="lc-heading"><h2>LibreCorsa Controls</h2></header>
+    <p>LibreCorsa supports several input methods. The controls below use the default keyboard bindings and the default GT-style controller layout.</p>
+    <h3>Keyboard Controls</h3>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Controls table"><table><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody><tr><td>W / ↑</td><td>Accelerate</td></tr>
+<tr><td>S / ↓</td><td>Brake</td></tr>
+<tr><td>A / ←</td><td>Steer left</td></tr>
+<tr><td>D / →</td><td>Steer right</td></tr>
+<tr><td>E</td><td>Shift up</td></tr>
+<tr><td>Q</td><td>Shift down</td></tr>
+<tr><td>N</td><td>Select neutral</td></tr>
+<tr><td>F</td><td>Half throttle</td></tr>
+<tr><td>G</td><td>Half brake</td></tr>
+<tr><td>Space / Shift</td><td>Hold Boost</td></tr>
+<tr><td>B</td><td>Toggle Boost</td></tr>
+<tr><td>Z</td><td>Overtake Mode</td></tr>
+<tr><td>X</td><td>Active aero / DRS</td></tr>
+<tr><td>R</td><td>Toggle racing line</td></tr>
+<tr><td>V</td><td>Toggle mouse steering</td></tr>
+<tr><td>C</td><td>Change camera</td></tr>
+<tr><td>L</td><td>Restart lap with a flying start</td></tr>
+<tr><td>Backspace</td><td>Restart session</td></tr>
+<tr><td>T</td><td>Instant replay</td></tr>
+<tr><td>Esc</td><td>Pause</td></tr></tbody></table></div>
+    <p>Boost, Overtake Mode and active aerodynamics only apply to cars equipped with the relevant systems.</p>
+    <p>To reverse with a manual gearbox, slow almost to a stop, shift down from first gear into neutral, then shift down again into reverse.</p>
+    <p>Change individual bindings under Settings → Controls → Keyboard.</p>
+    <h3>Controller Controls</h3>
+    <p>Xbox and PlayStation controllers are supported through the browser's gamepad interface.</p>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Controls table"><table><thead><tr><th scope="col">Action</th><th scope="col">Xbox</th><th scope="col">PlayStation</th></tr></thead><tbody><tr><td>Steering</td><td>Left stick</td><td>Left stick</td></tr>
+<tr><td>Accelerate</td><td>RT</td><td>R2</td></tr>
+<tr><td>Brake</td><td>LT</td><td>L2</td></tr>
+<tr><td>Shift up</td><td>A</td><td>Cross</td></tr>
+<tr><td>Shift down</td><td>X</td><td>Square</td></tr>
+<tr><td>Boost</td><td>Right stick click</td><td>R3</td></tr>
+<tr><td>Active aero</td><td>Y</td><td>Triangle</td></tr>
+<tr><td>Change camera</td><td>RB</td><td>R1</td></tr>
+<tr><td>Pause</td><td>Menu</td><td>Options</td></tr></tbody></table></div>
+    <p>These bindings apply to the default GT-style layout. Other presets use different button assignments.</p>
+    <p>Under Controls → Controller, you can change steering responsiveness, button layouts and pedal mappings.</p>
+    <p>If manual gear changes make driving difficult, enable the automatic gearbox while learning the circuit.</p>
+    <h3>Mouse Steering</h3>
+    <p>Press V to switch to mouse steering. Moving your cursor horizontally controls the car's steering.</p>
+    <p>This gives keyboard players another way to control direction without relying entirely on digital left and right inputs.</p>
+    <h3>Mobile Controls</h3>
+    <p>On a phone or tablet, you can choose between on-screen steering and tilt steering.</p>
+    <p>Open Settings → Controls → Touch to change the control style, enable tilt steering or adjust its range.</p>
+    <p>If you use an automatic gearbox, the touch interface provides a Drive / Reverse control when needed. Additional buttons appear on cars equipped with systems such as Boost or active aerodynamics.</p>
+    <h3>Racing Wheel and Pedals</h3>
+    <p>Connect your racing wheel and select it under Settings → Controls → Device.</p>
+    <p>Open Controls → Wheel and run Calibrate all to configure steering, throttle and brake inputs.</p>
+    <p>Follow the calibration prompts and fully depress each pedal when requested. Match the steering rotation to your wheel's own configuration.</p>
+    <p>Assign gear-shift and pause buttons before entering a race.</p>
+    <p>Wheel inputs and force feedback are separate systems. A wheel may steer correctly even when force feedback is not working.</p>
+  </section>
+  <section class="lc-shell lc-section" id="modes">
+    <header class="lc-heading"><h2>Which LibreCorsa Game Mode Should You Play?</h2></header>
+    <p>Choose a session based on what you want to achieve.</p>
+    <h3>Practice</h3>
+    <p><strong>Learn the car and circuit.</strong></p>
+    <p>Drive without the pressure of competing for position. Practice is useful for finding braking points, testing driving assists and comparing car setups.</p>
+    <h3>Time Trials</h3>
+    <p><strong>Improve your personal best.</strong></p>
+    <p>Focus on completing clean, fast laps and compare your performance through lap boards and timed challenges.</p>
+    <p>The rotating weekly challenge gives players a shared competition to return to regularly.</p>
+    <h3>AI Racing</h3>
+    <p><strong>Compete against other cars.</strong></p>
+    <p>Race computer-controlled opponents and learn how to overtake, defend your position and manage traffic.</p>
+    <p>Choose a difficulty that allows you to race consistently rather than spending every session trying to catch a much faster field.</p>
+    <h3>Career Mode</h3>
+    <p><strong>Work your way through racing championships.</strong></p>
+    <p>Progress through different racing series by earning championship points and finishing high enough in the standings to qualify for promotion.</p>
+    <h3>Multiplayer</h3>
+    <p><strong>Race against real players.</strong></p>
+    <p>Create a private room for friends or enter scheduled public races.</p>
+    <h3>Hill Climb</h3>
+    <p><strong>Race the clock on a dedicated route.</strong></p>
+    <p>Hill-climb venues are designed for individual timed runs rather than multiplayer races.</p>
+  </section>
+  <section class="lc-shell lc-section" id="driving">
+    <header class="lc-heading"><h2>LibreCorsa Driving Tips and Car Setups</h2></header>
+    <p>Understanding why the car behaves a certain way is more useful than copying an unexplained setup.</p>
+    <h3>Why Does the Car Understeer?</h3>
+    <p>Understeer happens when the front tyres cannot produce enough grip to follow the direction you are steering. The car runs wide even though you are trying to turn further.</p>
+    <p>If this happens regularly:</p>
+    <ul class="lc-bullets"><li>Brake earlier and reduce your corner-entry speed.</li>
+<li>Release the brake progressively instead of combining heavy braking with excessive steering.</li>
+<li>Avoid applying full throttle before the car is ready to exit the corner.</li>
+<li>Use the Beginner driving preset while learning.</li>
+<li>Try a higher-downforce configuration on cars that support adjustable aerodynamic setups.</li></ul>
+    <p>Adding more steering input will not necessarily make the car turn faster once its front tyres have reached their grip limit.</p>
+    <p>A higher front-wing setting can help change aerodynamic balance on suitable Formula-style cars, but it is not a universal solution for every vehicle or corner.</p>
+    <h3>Make Your Controller Easier to Use</h3>
+    <p>If a gamepad feels difficult to control, check its steering settings before changing the car.</p>
+    <p>Try the available Smooth, Default and Sharp steering responses under Controls → Controller.</p>
+    <p>Smooth can be useful if your inputs feel too abrupt. Sharp may suit players who find the steering response too slow.</p>
+    <p>Keep controller steering assistance enabled while learning, and change one setting at a time so you can identify what actually improves your control.</p>
+    <h3>Does LibreCorsa Have Car Upgrades?</h3>
+    <p>LibreCorsa does not use a conventional upgrade system based on collecting money and purchasing progressively stronger engines.</p>
+    <p>Instead, improvement comes from driving technique, vehicle setup and progression through racing championships.</p>
+    <p>The Garage lets you adjust vehicle-specific settings.</p>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Driving Tips and Car Setups table"><table><thead><tr><th scope="col">Setup area</th><th scope="col">What it changes</th></tr></thead><tbody><tr><td>Aerodynamics</td><td>Cornering grip and straight-line performance</td></tr>
+<tr><td>Transmission</td><td>How the car responds during acceleration and deceleration</td></tr>
+<tr><td>Suspension</td><td>Vehicle balance and handling</td></tr>
+<tr><td>Tyres</td><td>Grip and behaviour under different track conditions</td></tr>
+<tr><td>Brakes</td><td>Braking response and balance</td></tr>
+<tr><td>Electronics</td><td>Assistance and power-management behaviour</td></tr></tbody></table></div>
+    <p>The available settings depend on the car. Formula-style vehicles, GT3 cars and classic racing cars do not necessarily share the same adjustment options.</p>
+    <p>Start with the default setup. Change one parameter, repeat the same circuit and compare how the car behaves before making further adjustments.</p>
+    <h3>Driving in Wet Conditions</h3>
+    <p>Wet weather reduces available grip and makes sudden braking, acceleration and steering more difficult.</p>
+    <p>Use tyres appropriate for the conditions, brake earlier and apply your inputs more gradually.</p>
+    <p>LibreCorsa also simulates changes in track grip as weather conditions evolve. A line that works well on a dry track may not remain the safest or fastest line in the rain.</p>
+    <h3>Boost, DRS and Overtake Mode</h3>
+    <p>Different generations of Formula-style cars use different overtaking and energy systems.</p>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Driving Tips and Car Setups table"><table><thead><tr><th scope="col">System</th><th scope="col">Keyboard control</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Boost</td><td>Space / Shift / B</td><td>Manually influence hybrid energy deployment</td></tr>
+<tr><td>Overtake Mode</td><td>Z</td><td>Access additional hybrid performance when eligible</td></tr>
+<tr><td>Active aero</td><td>X</td><td>Reduce aerodynamic drag on designated straights</td></tr>
+<tr><td>DRS</td><td>X</td><td>Open the rear-wing flap on supported cars</td></tr></tbody></table></div>
+    <p><strong>2026-style cars:</strong> Active aero reduces drag on designated straight sections. Overtake Mode is a separate hybrid-energy feature. During races, eligibility depends on being within one second of the car ahead at the relevant detection point. Practice and qualifying have different restrictions.</p>
+    <p><strong>Earlier DRS-equipped cars:</strong> Cars such as the LC25 use conventional DRS rather than the 2026 active-aero system. Race eligibility and activation zones apply.</p>
+    <p><strong>Older Formula cars:</strong> Some older vehicles have neither system.</p>
+    <p>Boost is not an unlimited speed power-up. Its effectiveness depends on the car's energy-management system and the current driving conditions.</p>
+  </section>
+  <section class="lc-shell lc-section" id="career">
+    <header class="lc-heading"><h2>LibreCorsa Career Mode and Progression</h2></header>
+    <p>Career Mode lets you progress through championships by earning results on the track.</p>
+    <p>There are no contracts to negotiate or in-game budgets to manage. To reach the next tier, finish your current championship inside its promotion positions.</p>
+    <h3>Choose Your Career Path</h3>
+    <p>LibreCorsa offers two independent career disciplines: Road and Historic.</p>
+    <p>The Road career moves through road cars, touring cars, GT racing, prototypes and eventually Grand Prix racing.</p>
+    <p>The Historic career focuses on classic racing machinery.</p>
+    <h3>Road Career Progression</h3>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Career Mode and Progression table"><table><thead><tr><th scope="col">Tier</th><th scope="col">Championship</th><th scope="col">Default promotion requirement</th></tr></thead><tbody><tr><td>0</td><td>Club Cup or Coupé Cup</td><td>Top 3</td></tr>
+<tr><td>1</td><td>Touring Cup</td><td>Top 3</td></tr>
+<tr><td>2</td><td>Classic GT or Prototype Cup</td><td>Top 4</td></tr>
+<tr><td>3</td><td>GT3</td><td>Top 4</td></tr>
+<tr><td>4</td><td>Endurance Prototypes</td><td>Top 4</td></tr>
+<tr><td>5</td><td>Grand Prix</td><td>Top 3</td></tr></tbody></table></div>
+    <p>Both entry-level championships lead to Touring Cup.</p>
+    <p>The next stage branches into Classic GT and Prototype Cup. Classic GT leads to GT3, while Prototype Cup also offers a route directly into Endurance Prototypes.</p>
+    <p>You do not necessarily need to complete every available championship to reach the final tier.</p>
+    <h3>Historic Career Progression</h3>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Career Mode and Progression table"><table><thead><tr><th scope="col">Tier</th><th scope="col">Championship</th><th scope="col">Default promotion requirement</th></tr></thead><tbody><tr><td>0</td><td>Procar Series</td><td>Top 3</td></tr>
+<tr><td>1</td><td>Group 4 Classic</td><td>Top 4</td></tr>
+<tr><td>2</td><td>Can-Am Legends</td><td>Top 3</td></tr></tbody></table></div>
+    <p>Promotion requirements in these tables refer to the default grid sizes. Reducing the number of competitors also changes the promotion cutoff.</p>
+    <h3>How to Prepare for a Championship</h3>
+    <p>Before starting a season, select your available series and configure the season length, grid size and restart allowance.</p>
+    <p>You can also adjust race difficulty, damage, race distance and qualifying settings between rounds.</p>
+    <p>Use optional test days to practise in the championship car. The game provides a target lap time based on the pace required to compete for promotion at your selected AI difficulty.</p>
+    <p>If you struggle to match that pace, consider reducing the difficulty before entering the race.</p>
+    <h3>What Happens If You Fail to Qualify for Promotion?</h3>
+    <p>Missing the required championship position does not immediately end your career.</p>
+    <p>You can attempt the same series up to three times. Failing to earn promotion on the third attempt ends that career.</p>
+    <h3>What Are Mulligans?</h3>
+    <p>Mulligans are limited opportunities to restart a career round without recording the unsuccessful result.</p>
+    <p>Restarting or leaving an active round can consume a Mulligan. If you have none remaining, leaving a race may result in a retirement and no championship points.</p>
+    <p>Avoid closing the browser during an unfinished career race unless you accept that consequence.</p>
+    <h3>How Do You Complete Career Mode?</h3>
+    <p>Finish Grand Prix within its required promotion positions to complete the Road career, or achieve the required result in Can-Am Legends to complete the Historic career.</p>
+    <p>Winning every race is not necessary. The important result is your final championship standing.</p>
+  </section>
+  <section class="lc-shell lc-section" id="multiplayer">
+    <header class="lc-heading"><h2>How to Play LibreCorsa Multiplayer</h2></header>
+    <p>You can race with friends in private rooms or compete against other players in scheduled open races.</p>
+    <h3>Create a Private Room</h3>
+    <ol class="lc-ordered"><li>Open Multiplayer from the game menu.</li>
+<li>Select Host a room.</li>
+<li>Share the six-character room code or invitation link with your friends.</li>
+<li>Ask your friends to enter the room and select Ready up.</li>
+<li>Start the session when everyone is ready.</li></ol>
+    <p>The official game supports up to 16 cars in a private room, including the host.</p>
+    <p>The host can configure race length, car restrictions, weather and other race rules.</p>
+    <h3>Join a Friend's Room</h3>
+    <p>Open Multiplayer, enter the room code and join.</p>
+    <p>If your friend sends an invitation link, you can open it directly.</p>
+    <p>When the room requires a specific car class or circuit, select an eligible car and load the required venue before racing.</p>
+    <h3>Join Public Races</h3>
+    <p>LibreCorsa also offers scheduled open races that start every 20 minutes.</p>
+    <p>Check the available event and its requirements in the Multiplayer menu before joining.</p>
+    <h3>Why Can't I Join a Multiplayer Room?</h3>
+    <p>First, confirm that the room code is correct and that the host still has the game open.</p>
+    <p>If the game reports a version mismatch, ask everyone in the room to reload LibreCorsa so that all players use the same build.</p>
+    <p>Hill-climb venues do not support multiplayer racing. Choose a regular circuit instead.</p>
+  </section>
+  <section class="lc-shell lc-section" id="troubleshooting">
+    <header class="lc-heading"><h2>LibreCorsa Troubleshooting</h2></header>
+    <p>Having trouble getting the game to run properly? Identify whether the issue affects graphics, driving inputs or force feedback before changing your settings.</p>
+    <h3>LibreCorsa Is Lagging or Running at Low FPS</h3>
+    <p>LibreCorsa renders detailed 3D environments in the browser, which can be demanding on older computers and mobile devices.</p>
+    <p>Open Settings → Display → Graphics and try the following:</p>
+    <ol class="lc-ordered"><li>Lower the graphics Quality preset.</li>
+<li>Reduce Render resolution.</li>
+<li>Enable Automatic quality.</li>
+<li>Select the 30 fps limit if performance remains unstable.</li></ol>
+    <p>The frame-rate limit reduces rendering workload without reducing the underlying vehicle physics simulation rate.</p>
+    <p>On phones and tablets, lower rendering settings can also help reduce heat during longer sessions.</p>
+    <p>Brief stuttering when first loading a circuit may be related to shader and texture preparation. Persistent low frame rates require further performance adjustments.</p>
+    <h3>My Steering Wheel Is Not Detected</h3>
+    <p>Confirm that the operating system recognises your wheel.</p>
+    <p>Press a button on the device, then reopen Controls → Device. Select the wheel and run calibration again.</p>
+    <p>If steering works but the pedals respond incorrectly, recalibrate each pedal through its full range.</p>
+    <p>If the game detects the wheel but you cannot feel any resistance or road effects, troubleshoot force feedback separately.</p>
+    <h3>How to Set Up Force Feedback</h3>
+    <p>Direct browser force feedback uses WebHID and is currently experimental.</p>
+    <p>For browser-based setup, use Chrome or Edge.</p>
+    <ol class="lc-ordered"><li>Disable the centring spring in your wheel's own software.</li>
+<li>Open Settings → Force feedback and enable the feature.</li>
+<li>Select Connect wheel and grant the browser access to the wheel base.</li>
+<li>Hold the wheel securely and use the direction test.</li>
+<li>If the test initially pulls in the wrong direction, enable Invert.</li>
+<li>Adjust force-feedback strength to a comfortable level before driving.</li></ol>
+    <p>If the connection options are hidden, switch Settings to Advanced mode.</p>
+    <h3>Which Racing Wheels Support Force Feedback?</h3>
+    <p>Browser force-feedback compatibility varies by model.</p>
+    <div class="lc-table-wrap" tabindex="0" role="region" aria-label="LibreCorsa Troubleshooting table"><table><thead><tr><th scope="col">Racing wheel</th><th scope="col">Browser FFB status</th></tr></thead><tbody><tr><td>MOZA R9 V2 + KS</td><td>Tested by the developer</td></tr>
+<tr><td>Logitech G25 / G27 / G29</td><td>Expected to work</td></tr>
+<tr><td>Logitech G920</td><td>Expected in PC mode</td></tr>
+<tr><td>Logitech G923 Xbox</td><td>Expected in PC mode</td></tr>
+<tr><td>Logitech G923 PlayStation</td><td>Not supported directly</td></tr>
+<tr><td>Logitech G PRO</td><td>Not supported directly</td></tr>
+<tr><td>Simucube 2</td><td>Expected to work</td></tr>
+<tr><td>Thrustmaster T300RS / T248</td><td>Not confirmed</td></tr>
+<tr><td>Thrustmaster T500RS</td><td>Not supported directly</td></tr>
+<tr><td>Fanatec CSL Elite</td><td>Not confirmed</td></tr></tbody></table></div>
+    <p>Expected compatibility means the game implements the relevant device protocol. It does not guarantee that every hardware and firmware combination has been tested.</p>
+    <p>For incompatible browser connections, Windows players can investigate the official local force-feedback bridge.</p>
+    <p>Check the <a href="https://docs.librecorsa.org/playing/controls/#supported-wheels" target="_blank" rel="noopener noreferrer">official wheel compatibility guide</a> before purchasing hardware specifically for LibreCorsa.</p>
+    <h3>My Wheel Connects but There Is No Force Feedback</h3>
+    <p>Check that force feedback is enabled, that the correct wheel is paired and that the direction test produces a physical response.</p>
+    <p>For Logitech wheels that offer different operating modes, confirm that you are using the appropriate PC mode. Thrustmaster wheels may require their system driver to initialise the hardware.</p>
+    <p>If a compatible browser still cannot produce force feedback, consult the <a href="https://docs.librecorsa.org/playing/telemetry/" target="_blank" rel="noopener noreferrer">official local bridge instructions</a>.</p>
+    <p>A wheel-specific compatibility problem may require a game update. Changing steering sensitivity alone will not fix a missing force-feedback connection.</p>
+    <h3>LibreCorsa Shows a Black Screen or Crashes</h3>
+    <p>Check whether hardware acceleration is enabled in your browser.</p>
+    <p>Try reloading with a lower graphics preset, updating your browser and, where applicable, updating your graphics driver.</p>
+    <p>If the game displays a graphics recovery message, follow its suggested recovery action first.</p>
+    <p>Avoid clearing browser site data as your first troubleshooting step. Doing so can remove locally stored progress, settings and driver identity information.</p>
+    <h3>Tilt Steering Is Not Working on iPhone or iPad</h3>
+    <p>If you use Safari, make sure you have allowed motion-sensor access when enabling tilt steering.</p>
+    <p>Try the tilt recenter control while holding your device in its normal driving position.</p>
+    <p>If the steering direction remains incorrect or unresponsive, disable Tilt to steer under Controls → Touch and switch to on-screen steering.</p>
+    <p>This lets you continue playing without relying on motion sensors, although it does not repair every possible device-specific tilt-steering problem.</p>
+  </section>
+  <section class="lc-shell lc-section" id="faq">
+    <header class="lc-heading"><h2>Frequently Asked Questions</h2></header>
+    <div class="lc-faq-grid">
+      {game.data.faq?.map((item, index) => (
+        <details><summary>{item.question}<span aria-hidden="true">+</span></summary>
+          {index === 0 ? <p>You can play LibreCorsa at <a href="https://librecorsa.org/" target="_blank" rel="noopener noreferrer">librecorsa.org</a>. The official browser version is free and does not require a game installation or a paid subscription. An account is optional.</p> : <p>{item.answer}</p>}
+        </details>
+      ))}
+    </div>
+  </section>
+</div>
+<style>
+  .librecorsa-page{--lc-ink:hsl(var(--foreground));--lc-muted:hsl(var(--muted-foreground));--lc-line:hsl(var(--border));--lc-card:hsl(var(--card));--lc-soft:hsl(var(--muted));--lc-accent:hsl(var(--brand-text));color:var(--lc-ink);background:hsl(var(--background));font:16px/1.75 Inter,ui-sans-serif,system-ui,sans-serif;padding-bottom:5rem}
+  .librecorsa-page *{box-sizing:border-box}
+  .lc-shell{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+  .lc-hero{border-bottom:1px solid var(--lc-line)}
+  .lc-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:center;padding-block:50px;min-height:510px}
+  .lc-crumbs{display:flex;gap:12px;margin-bottom:26px;color:var(--lc-muted);font-size:12px}
+  .lc-crumbs a{color:inherit;text-decoration:underline}
+  .lc-kicker,.lc-heading>p,.lc-num{font-size:11px;letter-spacing:.13em;font-weight:850;color:var(--lc-accent);margin:0 0 12px}
+  .lc-hero h1{font-family:Arial Black,Arial,sans-serif;font-size:clamp(54px,6vw,85px);line-height:.97;letter-spacing:-.07em;text-transform:uppercase;margin:0 0 20px}
+  .lc-hero h1 span{display:block;font-size:clamp(25px,3vw,35px);letter-spacing:-.045em;margin-top:10px}
+  .lc-deck{font-size:clamp(19px,2vw,27px);font-weight:850;line-height:1.3;letter-spacing:-.035em;margin:0 0 18px}
+  .lc-lead{color:var(--lc-muted);font-size:14px;margin:0 0 12px}
+  .lc-facts{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:20px 0 26px;padding:0;font-size:12px;font-weight:800}
+  .lc-facts li:before{content:'✓';color:var(--lc-accent);margin-right:7px}
+  .lc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+  .lc-primary{display:inline-flex;gap:18px;padding:13px 22px;background:var(--lc-accent);color:hsl(var(--background));text-decoration:none;border-radius:2px;font-size:13px;font-weight:850}
+  .lc-primary:hover{filter:brightness(.88)}
+  .lc-secondary{font-size:13px;color:var(--lc-ink);font-weight:800;text-decoration:underline}
+  .lc-fine{font-size:11px!important;color:var(--lc-muted)!important;margin-top:15px}
+  .lc-cover{margin:0;border:1px solid var(--lc-line);background:var(--lc-soft)}
+  .lc-cover img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .lc-cover figcaption{border-top:1px solid var(--lc-line);padding:10px 13px;font-size:11px;color:var(--lc-muted)}
+  .lc-cover a{color:inherit;text-decoration:underline}
+  .lc-nav{display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--lc-line);border-top:0;background:var(--lc-card)}
+  .lc-nav>*{padding:13px 16px;border-right:1px solid var(--lc-line);color:var(--lc-ink);text-decoration:none;font-size:12px;flex:0 0 auto}
+  .lc-nav>span{color:var(--lc-accent);font-size:10px;font-weight:850;letter-spacing:.12em}
+  .lc-nav a:hover{background:var(--lc-soft)}
+  .lc-section{padding-top:68px;scroll-margin-top:35px}
+  .lc-heading{margin-bottom:26px}
+  .lc-heading h2{font:850 clamp(28px,3.4vw,43px)/1.12 Arial Black,Arial,sans-serif;letter-spacing:-.05em;margin:0 0 12px}
+  .lc-heading span{color:var(--lc-muted);font-size:14px;max-width:820px;display:block}
+  .lc-section>h3{font-size:23px;font-weight:850;letter-spacing:-.035em;margin:32px 0 10px}
+  .lc-section>p{font-size:14px;line-height:1.85;max-width:1000px;margin:12px 0;color:var(--lc-muted)}
+  .lc-callout{padding:19px 23px;border:1px solid var(--lc-line);border-left:4px solid var(--lc-accent);background:var(--lc-soft);margin:20px 0!important;color:var(--lc-muted);font-size:14px;max-width:none!important}
+  .lc-callout p{margin:0 0 12px}
+  .lc-callout p:last-child{margin-bottom:0}
+  .lc-callout strong{color:var(--lc-ink)}
+  .lc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .lc-steps article,.lc-three article,.lc-pair article{min-width:0;border:1px solid var(--lc-line);border-radius:2px;background:var(--lc-card);padding:22px}
+  .lc-steps b{font:850 36px/1 Arial Black,Arial,sans-serif;color:var(--lc-accent)}
+  .lc-steps h3,.lc-three h3,.lc-pair h3{font-size:18px;line-height:1.3;letter-spacing:-.025em;font-weight:850;margin:16px 0 10px}
+  .lc-steps p,.lc-three p,.lc-pair p{font-size:13px;line-height:1.8;color:var(--lc-muted);margin:10px 0}
+  .lc-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:17px 0}
+  .lc-three h3{margin-top:7px}
+  .lc-num{display:block}
+  .lc-ordered{counter-reset:step;list-style:decimal;margin:14px 0 24px;padding-left:26px;font-size:14px;color:var(--lc-muted)}
+  .lc-ordered li{margin:7px 0;padding-left:5px}
+  .lc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:18px 0 26px}
+  .lc-pair h3{font-size:22px;margin-top:0}
+  .lc-bullets{list-style:disc;padding-left:23px;margin:12px 0 18px;font-size:14px;color:var(--lc-muted)}
+  .lc-bullets li{margin:6px 0}
+  .lc-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 25px}
+  .lc-stage-grid article{border:1px solid var(--lc-line);background:var(--lc-card);padding:17px 20px;display:flex;align-items:center;gap:15px}
+  .lc-stage-grid span{font:850 28px/1 Arial Black,Arial,sans-serif;color:var(--lc-accent)}
+  .lc-stage-grid strong{font-size:16px}
+  .lc-table-wrap{max-width:960px;overflow-x:auto;border:1px solid var(--lc-line);background:var(--lc-card);margin:15px 0}
+  .lc-table-wrap table{width:100%;border-collapse:collapse;min-width:450px;text-align:left;font-size:13px}
+  .lc-table-wrap th,.lc-table-wrap td{padding:13px 18px;border-bottom:1px solid var(--lc-line)}
+  .lc-table-wrap thead{background:var(--lc-soft);font-size:12px;text-transform:uppercase}
+  .lc-table-wrap tbody th{font-weight:800}
+  .lc-faq-label{font-size:13px!important;text-transform:uppercase;letter-spacing:.1em;color:var(--lc-accent);margin:22px 0 13px!important}
+  .lc-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin:12px 0 30px}
+  .lc-faq-grid details{border:1px solid var(--lc-line);border-radius:2px;background:var(--lc-card);padding:19px}
+  .lc-faq-grid summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.5;font-weight:800}
+  .lc-faq-grid summary::-webkit-details-marker{display:none}
+  .lc-faq-grid summary span{color:var(--lc-accent);font-size:20px;line-height:1}
+  .lc-faq-grid details[open] summary span{transform:rotate(45deg)}
+  .lc-faq-grid details p{font-size:13px;line-height:1.85;color:var(--lc-muted);margin:14px 0 0}
+
+  @media(max-width:970px){.lc-hero-grid{grid-template-columns:1fr;gap:26px;padding-block:35px}.lc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-three{grid-template-columns:1fr 1fr}.lc-three article:last-child{grid-column:1/-1}}
+  @media(max-width:640px){.lc-shell{width:calc(100% - 32px)}.lc-section{padding-top:48px}.lc-hero h1{font-size:clamp(42px,12vw,65px)}.lc-steps,.lc-three,.lc-pair,.lc-faq-grid{grid-template-columns:1fr}.lc-three article:last-child{grid-column:auto}.lc-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lc-stage-grid article{padding:14px;gap:10px}.lc-stage-grid span{font-size:23px}.lc-stage-grid strong{font-size:13px}.lc-nav>*{padding:12px}.lc-cover figcaption{font-size:10px}}
+  .lc-section a{color:var(--lc-accent);text-decoration:underline;overflow-wrap:anywhere}
+  .lc-hero-grid>*{min-width:0}
+  .lc-hero h1{overflow-wrap:anywhere}
+  .lc-section{min-width:0}
+  .lc-table-wrap{width:100%}
+  .lc-table-wrap table{min-width:0}
+  .lc-table-wrap td,.lc-table-wrap th{overflow-wrap:anywhere}
+  .lc-faq-grid details{min-width:0}
+  @media(max-width:640px){.lc-table-wrap td,.lc-table-wrap th{padding:10px}.lc-section>h3{font-size:21px}}
+</style>
+
