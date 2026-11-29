@@ -1,4 +1,5 @@
 ---
+import GameDetailAds from '~/components/ads/GameDetailAds.astro';
 import { type GameEntry } from '~/lib/games';
 interface Props { game: GameEntry; }
 const { game } = Astro.props;
@@ -23,7 +24,7 @@ const heroImage = 'https://librecorsa.org/press/screenshots/rise-onboard.jpg';
       <figure class="lc-cover"><img src={heroImage} width="2560" height="1440" alt="LibreCorsa cockpit gameplay showing the racing circuit, steering wheel and driving HUD." fetchpriority="high" /><figcaption>LibreCorsa — Onboard racing at RISE Motordrome</figcaption></figure>
     </div>
   </section>
-  <div class="lc-shell"><nav class="lc-nav" aria-label="On this page"><span>ON THIS PAGE</span><a href="#how-to-play">Start</a><a href="#controls">Controls</a><a href="#modes">Modes</a><a href="#driving">Driving</a><a href="#career">Career</a><a href="#multiplayer">Multiplayer</a><a href="#troubleshooting">Fixes</a><a href="#faq">FAQ</a></nav></div>
+  <div class="lc-shell"><nav class="lc-nav" aria-label="On this page"><span>ON THIS PAGE</span><a href="#how-to-play">Start</a><a href="#controls">Controls</a><a href="#modes">Modes</a><a href="#driving">Driving</a><a href="#career">Career</a><a href="#multiplayer">Multiplayer</a><a href="#troubleshooting">Fixes</a><a href="#faq">FAQ</a></nav><GameDetailAds noindex={game.data.noindex} /></div>
   <section class="lc-shell lc-section" id="how-to-play">
     <header class="lc-heading"><p>FIRST SESSION</p><h2>How to Play LibreCorsa</h2></header>
     <p>You don't need previous sim racing experience or an expensive steering wheel to get started. Begin with a practice session and learn how the car responds before entering a competitive race.</p>

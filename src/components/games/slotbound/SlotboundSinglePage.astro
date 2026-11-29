@@ -1,4 +1,5 @@
 ---
+import GameDetailAds from '~/components/ads/GameDetailAds.astro';
 import { type GameEntry } from '~/lib/games';
 
 interface Props {
@@ -47,6 +48,7 @@ const controls = [
       <a href="#units">Units &amp; Promotions</a><a href="#upgrades">Upgrades</a><a href="#stages">Stages</a>
       <a href="#controls">Controls &amp; Fixes</a><a href="#faq">FAQ</a>
     </nav>
+    <GameDetailAds noindex={game.data.noindex} />
   </div>
 
   <section class="sb-shell sb-section" id="version">
