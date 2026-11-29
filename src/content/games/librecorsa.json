@@ -1,0 +1,53 @@
+{
+  "name": "LibreCorsa",
+  "slug": "librecorsa",
+  "description": "Learn how to play LibreCorsa online, set up keyboard, controller and wheel controls, race with friends, progress through Career Mode, and fix common issues.",
+  "officialUrl": "https://librecorsa.org/play",
+  "platforms": [
+    "Desktop",
+    "Mobile",
+    "Browser"
+  ],
+  "genre": "Sim Racing / Motorsport",
+  "cover": "https://librecorsa.org/press/screenshots/rise-side-by-side.jpg",
+  "listedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "indie": true,
+  "status": "published",
+  "featured": false,
+  "presentation": "single-page",
+  "faq": [
+    {
+      "question": "Where can I play LibreCorsa online for free?",
+      "answer": "You can play LibreCorsa at librecorsa.org. The official browser version is free and does not require a game installation or a paid subscription. An account is optional."
+    },
+    {
+      "question": "Can I play LibreCorsa without a steering wheel?",
+      "answer": "Yes. LibreCorsa supports keyboards, mouse steering, Xbox and PlayStation controllers, and touchscreen controls. If you are using a keyboard or gamepad, the Beginner assist preset and automatic gearbox are useful starting points."
+    },
+    {
+      "question": "Can I play LibreCorsa on my phone?",
+      "answer": "Yes. LibreCorsa supports mobile browsers, with on-screen controls and optional tilt steering. There is also an official Android app. iPhone and iPad users can play through Safari or add the website to their Home Screen. Performance depends on your device."
+    },
+    {
+      "question": "Can I race my friends in LibreCorsa?",
+      "answer": "Yes. Create a private room through Multiplayer and share its room code or invitation link. The official game supports up to 16 cars per room. Everyone must use the same game build, and the host needs to keep the game open."
+    },
+    {
+      "question": "Why is my steering wheel working but force feedback is not?",
+      "answer": "Steering inputs and force feedback use different interfaces. Your wheel can control the car even if its force-feedback connection is unavailable. Use Chrome or Edge, pair the wheel under Force feedback and run the direction test. If your model is not supported through WebHID, check whether the Windows bridge supports it."
+    },
+    {
+      "question": "How can I increase FPS in LibreCorsa?",
+      "answer": "Lower the graphics preset and render resolution under Settings → Display → Graphics. Enable Automatic quality to reduce visual workload during slowdowns. If the frame rate remains unstable, try the 30 fps limit for more consistent rendering."
+    },
+    {
+      "question": "Why does my car keep running wide even when I turn more?",
+      "answer": "You may be entering corners too quickly for the available front-tyre grip. Brake earlier, reduce your entry speed and use smoother throttle inputs. Enable Beginner assists while learning. For cars with adjustable aerodynamics, a higher-downforce configuration may also help, depending on the circuit and setup."
+    },
+    {
+      "question": "What can I do if tilt steering does not work on my iPad?",
+      "answer": "Allow motion access in Safari and try recentering the tilt controls. If steering still behaves incorrectly, turn off Tilt to steer under Controls → Touch and use the on-screen steering controls. This is a workaround rather than a confirmed fix for every iPad-specific issue."
+    }
+  ]
+}
