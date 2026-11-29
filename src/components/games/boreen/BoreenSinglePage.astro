@@ -1,4 +1,5 @@
 ---
+import GameDetailAds from '~/components/ads/GameDetailAds.astro';
 import type { GameEntry } from '~/lib/games';
 interface Props { game: GameEntry; }
 const { game } = Astro.props;
@@ -20,7 +21,7 @@ const { game } = Astro.props;
   <figcaption>Boreen — The Daily Road · <a href="https://boreen.ie/" target="_blank" rel="noopener noreferrer">Ireland gameplay</a></figcaption>
 </figure>
 </div></section>
-<div class="sb-shell"><nav class="sb-nav" aria-label="On this page"><span>ON THIS PAGE</span><a href="#versions">Versions</a><a href="#how-to-play">How to Play</a><a href="#scoring">Scoring</a><a href="#strategy">Strategy</a><a href="#answers">Answers</a><a href="#leagues">Leagues</a><a href="#fixes">Fixes</a><a href="#faq">FAQ</a></nav></div>
+<div class="sb-shell"><nav class="sb-nav" aria-label="On this page"><span>ON THIS PAGE</span><a href="#versions">Versions</a><a href="#how-to-play">How to Play</a><a href="#scoring">Scoring</a><a href="#strategy">Strategy</a><a href="#answers">Answers</a><a href="#leagues">Leagues</a><a href="#fixes">Fixes</a><a href="#faq">FAQ</a></nav><GameDetailAds noindex={game.data.noindex} /></div>
 <section class="sb-shell sb-section" id="versions"><header class="sb-heading"><p>WHICH VERSION?</p><h2>Choose Your Boreen Game</h2></header>
 <p>There are three official editions of Boreen. They follow the same rules but feature different regional knowledge, daily questions and journeys.</p>
 <div class="sb-three"><article><h3>Boreen Ireland</h3><p>The original Boreen, launched on October 13, 2026. Questions cover Irish history, geography, sport, entertainment, language and everyday life. Your progress is measured in kilometres.</p><p><a href="https://boreen.ie/" target="_blank" rel="noopener noreferrer">Play Boreen Ireland</a></p></article><article><h3>Boreen England</h3><p>Launched on November 9, 2026, the English edition features its own questions about England, from local towns and historical events to television, football and everyday culture. Your progress is measured in miles.</p><p><a href="https://boreen.co.uk/" target="_blank" rel="noopener noreferrer">Play Boreen England</a></p></article><article><h3>Boreen Scotland</h3><p>Launched on November 16, 2026, the Scottish edition challenges your knowledge of Scottish geography, history, culture, entertainment and sport. It features Scottish wildlife and its own daily routes.</p><p><a href="https://boreen.scot/" target="_blank" rel="noopener noreferrer">Play Boreen Scotland</a></p></article></div>
